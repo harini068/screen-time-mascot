@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8ff">
+  <title>Screen-time buddy</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Screen-time buddy home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>little screen buddy</span>
+      </a>
+      <span class="status-pill"><span class="status-dot"></span> Your gentle check-in</span>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">A kinder way to take care</p>
+        <h1 id="page-title">Tiny breaks.<br><span>Big difference.</span></h1>
+        <p class="intro">Your cheerful screen-time pal keeps an eye on active time and gently nudges you to rest, stretch, and look after yourself.</p>
+        <div class="hero-note">
+          <span class="note-icon" aria-hidden="true">☀</span>
+          <span>Only counts this tab while it’s visible and you’ve been active recently.</span>
+        </div>
+      </div>
+      <div class="sun-art" aria-hidden="true">
+        <span class="sun-ray ray-one"></span><span class="sun-ray ray-two"></span>
+        <span class="sun-ray ray-three"></span><span class="sun-ray ray-four"></span>
+        <div class="sun-face"><span class="sun-eye"></span><span class="sun-eye"></span><span class="sun-smile"></span></div>
+        <span class="sparkle sparkle-one">✦</span><span class="sparkle sparkle-two">✧</span>
+      </div>
+    </section>
+
+    <section class="tracker-card" aria-labelledby="tracker-title">
+      <div class="card-heading">
+        <div>
+          <p class="eyebrow">Your today, right now</p>
+          <h2 id="tracker-title">Screen-time check-in</h2>
+        </div>
+        <button class="live-label active-status-button" id="tracking-status" type="button" disabled aria-live="polite" aria-label="Screen-time tracking is active">
+          <span class="status-dot"></span><span id="tracking-status-text">Active</span>
+        </button>
+      </div>
+
+      <div class="time-panel">
+        <div>
+          <p class="time-caption">Active time in this tab</p>
+          <p class="time-value" id="timer" aria-live="polite">00:00:00</p>
+        </div>
+        <div class="time-illustration" aria-hidden="true"><span>⏱</span></div>
+      </div>
+
+      <div class="progress-labels">
+        <span>Next gentle nudge</span>
+        <span id="next-break">20 min · eye break</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="Progress to next reminder" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span id="progress-bar"></span>
+      </div>
+
+      <div class="action-row">
+        <button class="button button-primary" id="reset-button" type="button"><span aria-hidden="true">↻</span> Take Break / Reset Timer</button>
+        <button class="button button-secondary" id="preview-eye" type="button"><span aria-hidden="true">◉</span> Test Eye Break</button>
+        <button class="button button-secondary" id="preview-stretch" type="button"><span aria-hidden="true">↗</span> Test Stretch</button>
+        <button class="button button-secondary" id="preview-hydration" type="button"><span aria-hidden="true">⌁</span> Test Hydration</button>
+        <button class="button button-secondary" id="fast-forward-button" type="button"><span aria-hidden="true">⏩</span> Fast-Forward +5 Min</button>
+        <button class="button button-secondary" id="walk-toggle" type="button" aria-pressed="true">Walking: On</button>
+        <button class="button button-secondary" id="voice-toggle" type="button" aria-pressed="false">Mute Voice</button>
+      </div>
+      <label class="sound-option"><input id="sound-toggle" type="checkbox"> Gentle sound with reminders</label>
+      <p class="helper-text" id="helper-text" role="status">A little pause can help you feel refreshed.</p>
+    </section>
+
+    <section class="daily-dashboard" aria-label="Today's reminder dashboard">
+      <article class="daily-stat">
+        <span class="daily-stat-icon" aria-hidden="true">◷</span>
+        <div><p>Today's screen time</p><strong id="daily-total">00:00:00</strong></div>
+      </article>
+      <article class="daily-stat">
+        <span class="daily-stat-icon break-stat-icon" aria-hidden="true">✓</span>
+        <div><p>Breaks taken today</p><strong id="daily-breaks">0</strong></div>
+      </article>
+      <article class="schedule-card">
+        <h2>Upcoming reminders</h2>
+        <ul id="reminder-schedule" aria-live="polite">
+          <li>20 min · eye break</li>
+          <li>45 min · stretch break</li>
+          <li>60 min · hydration break</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="tips" aria-label="Reminder schedule">
+      <article class="tip-card"><span class="tip-icon eye-icon" aria-hidden="true">◉</span><div><h3>20 minutes</h3><p>Look 20 feet away for 20 seconds.</p></div></article>
+      <article class="tip-card"><span class="tip-icon stretch-icon" aria-hidden="true">↗</span><div><h3>45 minutes</h3><p>Stand up and give your body a stretch.</p></div></article>
+      <article class="tip-card"><span class="tip-icon water-icon" aria-hidden="true">⌁</span><div><h3>60 minutes</h3><p>Take a screen break and hydrate.</p></div></article>
+    </section>
+
+    <footer>Friendly reminders, not medical advice. Take breaks that feel right for you.</footer>
+  </main>
+
+  <aside class="mascot-widget" id="mascot-widget" aria-label="Your screen-time buddy">
+    <div class="speech-bubble" id="speech-bubble" aria-live="polite">
+      <button class="bubble-close" id="close-bubble" type="button" aria-label="Dismiss reminder">×</button>
+      <p class="bubble-kicker" id="bubble-kicker">A little hello!</p>
+      <h2 id="bubble-title">You’re doing great!</h2>
+      <p id="bubble-message">I’ll be here to remind you when it’s time for a tiny break.</p>
+      <div class="bubble-actions">
+        <button class="button button-snooze is-hidden" id="snooze-button" type="button">Snooze 5 Min</button>
+        <button class="button button-replay" id="replay-voice" type="button">Replay Voice</button>
+      </div>
+    </div>
+    <div class="mascot-stage">
+      <svg class="mascot" viewBox="0 0 180 190" role="img" aria-labelledby="mascot-title">
+      <title id="mascot-title">A friendly blue cartoon buddy with a waving hand, bright eyes, and a smile</title>
+      <ellipse class="mascot-shadow" cx="91" cy="177" rx="56" ry="9"/>
+      <g class="blue-legs">
+        <path class="leg leg-left" d="M73 151 L68 169"/>
+        <path class="leg leg-right" d="M108 151 L113 169"/>
+        <path class="shoe shoe-left" d="M65 166 Q58 169 62 175 Q70 179 82 174 L79 169Z"/>
+        <path class="shoe shoe-right" d="M109 169 Q121 166 124 172 Q122 178 109 176 L105 173Z"/>
+      </g>
+      <g class="arm arm-left">
+        <path d="M49 105 Q27 108 20 130 Q17 140 26 143 Q34 145 38 135 L55 128"/>
+      </g>
+      <g class="arm arm-right">
+        <path d="M127 102 Q146 97 153 77"/>
+        <path class="hand" d="M151 79 Q145 70 150 64 Q155 60 158 69 Q161 57 166 60 Q170 64 165 73 Q174 68 177 74 Q177 81 164 86"/>
+      </g>
+      <path class="body" d="M45 95 Q46 66 69 57 Q91 47 113 58 Q135 69 136 100 L133 145 Q130 164 91 166 Q51 165 47 145Z"/>
+      <path class="cheek cheek-left" d="M59 104 Q68 98 76 103"/>
+      <path class="cheek cheek-right" d="M107 103 Q116 98 123 104"/>
+      <ellipse class="eye" cx="75" cy="91" rx="4" ry="6"/>
+      <ellipse class="eye" cx="108" cy="91" rx="4" ry="6"/>
+      <circle class="eye-glint" cx="76" cy="89" r="1.5"/>
+      <circle class="eye-glint" cx="109" cy="89" r="1.5"/>
+      <path class="smile mouth-happy" d="M82 106 Q91 116 101 106"/>
+      <path class="smile mouth-tired" d="M83 109 Q91 105 100 109"/>
+      <path class="belly" d="M70 130 Q90 122 111 130 L109 151 Q91 157 72 151Z"/>
+      <path class="belly-mark" d="M84 139 Q91 133 98 139 Q94 147 91 149 Q88 147 84 139Z"/>
+      <circle class="sparkle-svg" cx="38" cy="62" r="4"/>
+      <path class="sparkle-svg" d="M128 42 l3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/>
+      </svg>
+    </div>
+  </aside>
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</body>
+</html>
