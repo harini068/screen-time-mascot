@@ -131,25 +131,25 @@ footer { padding: 0 0 24px; color: #a0a8b7; text-align: center; font-size: 10px;
 .mascot-shadow { fill: rgba(49, 68, 127, .12); }
 .mascot-widget.warning-pulse .mascot-stage { animation: warning-pop .65s cubic-bezier(.2,1.4,.4,1) both; }
 .mascot-widget.warning-pulse .mascot-stage::before { position: absolute; inset: 14px 7px 5px; border: 3px solid rgba(115, 137, 245, .5); border-radius: 48%; animation: pulse-ring .8s ease-out both; content: ""; pointer-events: none; }
-.puppy-body, .head-fur { fill: url(#fur-gradient); stroke: #c9843d; stroke-width: 1.5; }
+.puppy-body, .head-fur { fill: url(#fur-gradient); stroke: #527fc7; stroke-width: 1.5; }
 .head-fur { stroke-width: 1.2; }
-.ear { fill: #c9843d; stroke: #aa6636; stroke-width: 1.5; }
-.ear-inner { fill: #a85f4a; opacity: .8; }
+.ear { fill: #6b9ce2; stroke: #527fc7; stroke-width: 1.5; }
+.ear-inner { fill: #6681b7; opacity: .8; }
 .ear-left-inner { transform: rotate(-12deg); transform-origin: 50px 52px; }
 .ear-right-inner { transform: rotate(12deg); transform-origin: 130px 52px; }
 .forehead-blaze, .muzzle, .muzzle-pad, .chest-fluff { fill: url(#cream-gradient); }
-.muzzle-pad { fill: #fff8e8; }
-.chest-fluff { stroke: #e7d2a7; stroke-width: .8; }
-.arm { fill: none; stroke: #d99849; stroke-linecap: round; stroke-width: 12; }
+.muzzle-pad { fill: #d6eaff; }
+.chest-fluff { stroke: #91b9ec; stroke-width: .8; }
+.arm { fill: none; stroke: #78aef3; stroke-linecap: round; stroke-width: 12; }
 .arm-right { transform-box: fill-box; transform-origin: 12% 90%; animation: wave 1.4s ease-in-out infinite; }
-.paw-hand { fill: #efbd70; stroke: #c9843d; stroke-width: 1.4; }
-.waving-paw { fill: #ffe2a0; }
-.toe-mark { fill: none; stroke: #b77842; stroke-linecap: round; stroke-width: 1.1; }
-.paw-toes { stroke: #a7623c; }
-.tail { fill: none; stroke: #d99849; stroke-linecap: round; stroke-width: 11; }
-.tail-tip { fill: #ffe2a0; stroke: #d99849; stroke-width: 1.4; }
+.paw-hand { fill: #91bcf4; stroke: #527fc7; stroke-width: 1.4; }
+.waving-paw { fill: #b9ddff; }
+.toe-mark { fill: none; stroke: #527fc7; stroke-linecap: round; stroke-width: 1.1; }
+.paw-toes { stroke: #527fc7; }
+.tail { fill: none; stroke: #78aef3; stroke-linecap: round; stroke-width: 11; }
+.tail-tip { fill: #b9ddff; stroke: #527fc7; stroke-width: 1.4; }
 .wagging-tail { transform-box: view-box; transform-origin: 130px 145px; animation: tail-wag .75s ease-in-out infinite alternate; }
-.head-tuft { fill: #ffe5a9; stroke: #d99a4e; stroke-width: 1; stroke-linejoin: round; }
+.head-tuft { fill: #c6e4ff; stroke: #6b9ce2; stroke-width: 1; stroke-linejoin: round; }
 .eye-group { transform-box: fill-box; transform-origin: center; animation: puppy-blink 6s ease-in-out infinite; }
 .eye { fill: #fff; }
 .puppy-iris { fill: url(#puppy-eye-gradient); }
@@ -166,8 +166,8 @@ footer { padding: 0 0 24px; color: #a0a8b7; text-align: center; font-size: 10px;
 .collar-buckle { fill: #f2c34e; stroke: #c99427; stroke-width: 1; }
 .collar-tag { fill: #f8ca4e; stroke: #c99427; stroke-width: 1; }
 .tag-glint { fill: none; stroke: #fff1bd; stroke-linecap: round; stroke-width: 1; }
-.leg { fill: none; stroke: #d99849; stroke-linecap: round; stroke-width: 9; }
-.paw { fill: #f5d69c; stroke: #d0a264; stroke-width: 1.2; }
+.leg { fill: none; stroke: #78aef3; stroke-linecap: round; stroke-width: 9; }
+.paw { fill: #b9d8fa; stroke: #6b9ce2; stroke-width: 1.2; }
 .tiny-glint { opacity: .8; }
 .mascot-widget.is-tired .eye-group { animation: none; transform: scaleY(.68); }
 .mascot-widget.is-tired .mouth-happy { opacity: 0; }
