@@ -217,24 +217,16 @@ def service_worker():
 
 @app.get("/.well-known/assetlinks.json")
 def asset_links():
-    package_name = os.environ.get("ANDROID_PACKAGE_NAME")
-    fingerprints = os.environ.get("ANDROID_SHA256_CERT_FINGERPRINTS", "")
-    certificate_fingerprints = [
-        fingerprint.strip()
-        for fingerprint in fingerprints.split(",")
-        if fingerprint.strip()
-    ]
-    if not package_name or not certificate_fingerprints:
-        return jsonify([])
-
     return jsonify(
         [
             {
                 "relation": ["delegate_permission/common.handle_all_urls"],
                 "target": {
                     "namespace": "android_app",
-                    "package_name": package_name,
-                    "sha256_cert_fingerprints": certificate_fingerprints,
+                    "package_name": "com.onrender.screen_time_mascot.twa",
+                    "sha256_cert_fingerprints": [
+                        "3C:9C:36:E4:71:B3:7B:AE:85:6F:20:2E:A5:51:9A:B0:D9:A3:8E:AD:70:5C:9C:BB:5F:C2:18:BC:03:15:C0:8A"
+                    ],
                 },
             }
         ]
