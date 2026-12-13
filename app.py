@@ -7,7 +7,7 @@ import threading
 import uuid
 from datetime import date
 
-from flask import Flask, jsonify, render_template, request, session
+from flask import Flask, jsonify, render_template, request, send_from_directory, session
 
 app = Flask(__name__)
 
@@ -204,6 +204,41 @@ def _add_active_time(stats, tracker, seconds):
 @app.get("/")
 def index():
     return render_template("index.html")
+
+
+@app.get("/sw.js")
+def service_worker():
+    return send_from_directory(
+        app.static_folder,
+        "sw.js",
+        mimetype="application/javascript",
+    )
+
+
+@app.get("/.well-known/assetlinks.json")
+def asset_links():
+    package_name = os.environ.get("ANDROID_PACKAGE_NAME")
+    fingerprints = os.environ.get("ANDROID_SHA256_CERT_FINGERPRINTS", "")
+    certificate_fingerprints = [
+        fingerprint.strip()
+        for fingerprint in fingerprints.split(",")
+        if fingerprint.strip()
+    ]
+    if not package_name or not certificate_fingerprints:
+        return jsonify([])
+
+    return jsonify(
+        [
+            {
+                "relation": ["delegate_permission/common.handle_all_urls"],
+                "target": {
+                    "namespace": "android_app",
+                    "package_name": package_name,
+                    "sha256_cert_fingerprints": certificate_fingerprints,
+                },
+            }
+        ]
+    )
 
 
 @app.get("/api/status")
