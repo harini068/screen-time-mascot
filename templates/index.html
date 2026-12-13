@@ -116,34 +116,86 @@
     </div>
     <div class="mascot-stage">
       <svg class="mascot" viewBox="0 0 180 190" role="img" aria-labelledby="mascot-title">
-      <title id="mascot-title">A friendly blue cartoon buddy with a waving hand, bright eyes, and a smile</title>
-      <ellipse class="mascot-shadow" cx="91" cy="177" rx="56" ry="9"/>
-      <g class="blue-legs">
-        <path class="leg leg-left" d="M73 151 L68 169"/>
-        <path class="leg leg-right" d="M108 151 L113 169"/>
-        <path class="shoe shoe-left" d="M65 166 Q58 169 62 175 Q70 179 82 174 L79 169Z"/>
-        <path class="shoe shoe-right" d="M109 169 Q121 166 124 172 Q122 178 109 176 L105 173Z"/>
-      </g>
-      <g class="arm arm-left">
-        <path d="M49 105 Q27 108 20 130 Q17 140 26 143 Q34 145 38 135 L55 128"/>
-      </g>
-      <g class="arm arm-right">
-        <path d="M127 102 Q146 97 153 77"/>
-        <path class="hand" d="M151 79 Q145 70 150 64 Q155 60 158 69 Q161 57 166 60 Q170 64 165 73 Q174 68 177 74 Q177 81 164 86"/>
-      </g>
-      <path class="body" d="M45 95 Q46 66 69 57 Q91 47 113 58 Q135 69 136 100 L133 145 Q130 164 91 166 Q51 165 47 145Z"/>
-      <path class="cheek cheek-left" d="M59 104 Q68 98 76 103"/>
-      <path class="cheek cheek-right" d="M107 103 Q116 98 123 104"/>
-      <ellipse class="eye" cx="75" cy="91" rx="4" ry="6"/>
-      <ellipse class="eye" cx="108" cy="91" rx="4" ry="6"/>
-      <circle class="eye-glint" cx="76" cy="89" r="1.5"/>
-      <circle class="eye-glint" cx="109" cy="89" r="1.5"/>
-      <path class="smile mouth-happy" d="M82 106 Q91 116 101 106"/>
-      <path class="smile mouth-tired" d="M83 109 Q91 105 100 109"/>
-      <path class="belly" d="M70 130 Q90 122 111 130 L109 151 Q91 157 72 151Z"/>
-      <path class="belly-mark" d="M84 139 Q91 133 98 139 Q94 147 91 149 Q88 147 84 139Z"/>
-      <circle class="sparkle-svg" cx="38" cy="62" r="4"/>
-      <path class="sparkle-svg" d="M128 42 l3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/>
+    <title id="mascot-title">A happy golden puppy with floppy ears, a wagging tail, bright eyes, and a little collar</title>
+    <defs>
+      <linearGradient id="fur-gradient" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffe39b"/>
+        <stop offset=".55" stop-color="#eaaa50"/>
+        <stop offset="1" stop-color="#c97b38"/>
+      </linearGradient>
+      <radialGradient id="cream-gradient" cx=".35" cy=".25" r=".8">
+        <stop offset="0" stop-color="#fff9e6"/>
+        <stop offset="1" stop-color="#f4dfb6"/>
+      </radialGradient>
+      <radialGradient id="puppy-eye-gradient" cx=".35" cy=".25" r=".75">
+        <stop offset="0" stop-color="#8f5632"/>
+        <stop offset=".45" stop-color="#50301f"/>
+        <stop offset="1" stop-color="#211a18"/>
+      </radialGradient>
+    </defs>
+    <ellipse class="mascot-shadow" cx="91" cy="177" rx="56" ry="9"/>
+    <g class="wagging-tail">
+      <path class="tail" d="M123 139 Q151 130 153 111 Q155 95 166 97 Q176 102 168 119 Q161 140 133 153Z"/>
+      <path class="tail-tip" d="M155 103 Q159 92 168 98 Q176 102 169 113 Q163 119 156 114Z"/>
+    </g>
+    <g class="puppy-legs">
+      <path class="leg leg-left" d="M72 145 Q66 154 65 164"/>
+      <path class="leg leg-right" d="M108 145 Q115 154 117 164"/>
+      <ellipse class="paw paw-left" cx="64" cy="167" rx="16" ry="9"/>
+      <ellipse class="paw paw-right" cx="119" cy="167" rx="16" ry="9"/>
+      <path class="toe-mark" d="M57 166v4 M64 165v5 M71 166v4 M112 166v4 M119 165v5 M126 166v4"/>
+    </g>
+    <path class="puppy-body" d="M45 103 Q49 78 71 75 Q90 68 110 76 Q132 84 136 111 L130 147 Q112 161 90 160 Q67 161 49 147Z"/>
+    <path class="chest-fluff" d="M70 101 Q77 90 85 100 Q91 89 98 100 Q107 92 113 105 Q119 121 108 142 Q100 151 91 140 Q82 151 73 141 Q62 121 70 101Z"/>
+    <g class="arm arm-left">
+      <path d="M57 99 Q39 102 35 119 Q33 129 41 132 Q49 134 53 125 L64 119"/>
+      <ellipse class="paw-hand" cx="40" cy="129" rx="8" ry="7"/>
+    </g>
+    <g class="arm arm-right">
+    <path d="M123 99 Q142 94 147 76"/>
+    <ellipse class="paw-hand waving-paw" cx="149" cy="72" rx="10" ry="12"/>
+    <path class="toe-mark paw-toes" d="M143 69l4 2 M148 66l3 3 M153 69l2 3"/>
+    </g>
+    <g class="puppy-head">
+    <path class="ear ear-left" d="M62 43 Q47 23 35 36 Q25 48 34 70 Q41 88 59 76 Q67 69 70 56Z"/>
+    <path class="ear-inner ear-left-inner" d="M53 42 Q41 35 37 48 Q36 62 49 74 L61 58Z"/>
+    <path class="ear ear-right" d="M118 43 Q134 23 146 36 Q156 48 147 70 Q140 88 122 76 Q114 69 111 56Z"/>
+    <path class="ear-inner ear-right-inner" d="M127 42 Q139 35 143 48 Q144 62 131 74 L119 58Z"/>
+    <ellipse class="head-fur" cx="90" cy="57" rx="43" ry="40"/>
+    <path class="forehead-blaze" d="M87 19 Q99 22 102 39 Q104 53 96 63 Q91 69 84 62 Q77 55 80 40 Q81 27 87 19Z"/>
+    <path class="head-tuft" d="M81 22 Q76 12 82 9 Q89 13 90 20 Q95 9 102 13 Q105 18 98 24 Q91 20 87 27Z"/>
+    <ellipse class="muzzle" cx="90" cy="74" rx="29" ry="18"/>
+    <ellipse class="muzzle-pad" cx="79" cy="75" rx="15" ry="11"/>
+    <ellipse class="muzzle-pad" cx="101" cy="75" rx="15" ry="11"/>
+    <g class="eye-group">
+      <ellipse class="eye eye-white" cx="75" cy="54" rx="9" ry="11"/>
+      <ellipse class="eye eye-white" cx="105" cy="54" rx="9" ry="11"/>
+    <ellipse class="puppy-iris" cx="76" cy="56" rx="7.5" ry="9.5"/>
+    <ellipse class="puppy-iris" cx="104" cy="56" rx="7.5" ry="9.5"/>
+    <ellipse class="pupil" cx="77" cy="57" rx="4.9" ry="6.8"/>
+    <ellipse class="pupil" cx="103" cy="57" rx="4.9" ry="6.8"/>
+    <circle class="eye-glint" cx="80" cy="51" r="3"/>
+    <circle class="eye-glint" cx="106" cy="51" r="3"/>
+    <circle class="eye-glint tiny-glint" cx="74" cy="59" r="1.2"/>
+    <circle class="eye-glint tiny-glint" cx="100" cy="59" r="1.2"/>
+    </g>
+    <ellipse class="nose" cx="90" cy="69" rx="7" ry="5.5"/>
+    <path class="nose-shine" d="M87 67 Q90 65 93 67"/>
+    <path class="mouth-line" d="M90 74 Q90 80 84 82 M90 74 Q91 80 97 82"/>
+    <path class="mouth mouth-happy" d="M81 80 Q90 91 100 80 Q99 93 90 94 Q82 92 81 80Z"/>
+    <path class="tongue" d="M86 84 Q91 82 96 84 L95 91 Q91 98 87 91Z"/>
+    <path class="mouth mouth-tired" d="M84 85 Q90 81 97 85"/>
+    <ellipse class="cheek cheek-left" cx="62" cy="70" rx="10" ry="5"/>
+    <ellipse class="cheek cheek-right" cx="118" cy="70" rx="10" ry="5"/>
+    </g>
+    <g class="collar">
+      <path class="collar-band" d="M59 91 Q90 103 122 91 L125 101 Q91 113 56 101Z"/>
+      <path class="collar-buckle" d="M86 99h10v9H86z"/>
+      <circle class="collar-tag" cx="91" cy="115" r="5"/>
+      <path class="tag-glint" d="M90 112v6 M87 115h6"/>
+    </g>
+    <path class="sparkle-svg" d="M28 88 l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+    <path class="sparkle-svg" d="M151 44 l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
       </svg>
     </div>
   </aside>
